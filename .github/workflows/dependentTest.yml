@@ -1,0 +1,43 @@
+## YAML Template.
+---
+
+
+name: dependent job 
+
+on : push 
+
+jobs: 
+    job_on_ubuntu: 
+        runs_on: unbuntu-latest 
+        steps: 
+            -run: date
+            
+    job_on_windows:
+       name: Window job
+       runs_on: windows-latest
+       steps:
+          - name : First job 
+            run : date
+            
+    jobs_on_macos:
+        needs: [job_on_ubuntu, job_on_windows]
+        runs_on: macos-latest
+        name: a job on Mac after first 2 jobs 
+        steps:
+            - run: pwd
+            - name: new step 
+              run: ls 
+            - name: thrid step 
+              run: env
+    
+    
+    final_job:
+        needs: job_on_macos
+        runs_on: macos-latest
+        name: A final job 
+        steps:
+           - run: echo Hello World!
+           
+                
+           
+           
